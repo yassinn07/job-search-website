@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Detail - JobFinder</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><a href="index.html">JobFinder</a></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="{% url 'index' %}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'jobs' %}" class="nav-link">Jobs</a>
+                    </li>
+                    <li class="nav-item auth-links">
+                        <a href="{% url 'login' %}" class="nav-link" id="loginLink">Login</a>
+                        <a href="{% url 'signup' %}" class="nav-link" id="signupLink">Sign Up</a>
+                    </li>
+                    <li class="nav-item user-links" style="display: none;">
+                        <a href="#" class="nav-link" id="dashboardLink">Dashboard</a>
+                        <a href="#" class="nav-link" id="logoutBtn">Logout</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="job-detail-main">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/jobs/" class="btn btn-secondary btn-back">← Back to Jobs</a>
+            </div>
+
+            <div class="job-detail-container">
+                <div id="jobDetail">
+                    <!-- Job details will be populated dynamically by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Apply for <span id="modalJobTitle">Job Title</span></h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="applicationForm" class="application-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="resume">Resume/CV</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                    <small>Upload your resume (optional)</small>
+                </div>
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter</label>
+                    <textarea id="coverLetter" name="coverLetter" rows="5" placeholder="Tell us why you're interested in this position..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobFinder</h3>
+                    <p>Connecting talented professionals with amazing opportunities.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'jobs' %}">Jobs</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: yasfar2004@gmail.com</p>
+                    <p>Phone: 01553905738</p>
+                    <p>Address: Egypt</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 JobFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

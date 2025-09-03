@@ -1,0 +1,39 @@
+# Production requirements for Job Search Website
+# Install with: pip install -r requirements-prod.txt
+
+# Core Django packages
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+django-filter==23.5
+
+# Production web server
+gunicorn==21.2.0
+
+# Database (choose one)
+# psycopg2-binary==2.9.7  # PostgreSQL
+# mysqlclient==2.1.1      # MySQL
+
+# Environment variables
+python-decouple==3.8
+
+# File handling
+Pillow==10.0.1
+
+# Security
+django-csp==3.7
+
+# Performance
+django-cacheops==8.1.1
+
+# Monitoring (optional)
+# sentry-sdk==1.32.0
+
+# Email
+django-anymail==10.1
+
+# Static files
+whitenoise==6.5.0
+
+# Health checks
+django-health-check==3.17.0

@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - JobFinder</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><a href="{% url 'index' %}">JobFinder</a></h1>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="{% url 'index' %}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'jobs' %}" class="nav-link">Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'signup' %}" class="nav-link">Sign Up</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="about-main">
+        <div class="container">
+            <section class="hero-section">
+                <h1>About JobFinder</h1>
+                <p>Connecting talented professionals with amazing opportunities since 2024</p>
+            </section>
+
+            <section class="mission-section">
+                <div class="mission-content">
+                    <h2>Our Mission</h2>
+                    <p>At JobFinder, we believe that everyone deserves to find a job they love. Our platform is designed to bridge the gap between talented professionals and innovative companies, creating meaningful connections that drive success for both parties.</p>
+                    
+                    <div class="mission-values">
+                        <div class="value-item">
+                            <h3>Innovation</h3>
+                            <p>We continuously evolve our platform to meet the changing needs of the job market.</p>
+                        </div>
+                        <div class="value-item">
+                            <h3>Transparency</h3>
+                            <p>We believe in open communication and clear information for all users.</p>
+                        </div>
+                        <div class="value-item">
+                            <h3>Community</h3>
+                            <p>We foster a supportive environment where professionals can grow and succeed.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <h2>What Makes Us Different</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Smart Matching</h3>
+                        <p>Our advanced algorithm matches candidates with positions based on skills, experience, and preferences.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Company Insights</h3>
+                        <p>Get detailed information about companies, culture, and work environment before applying.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Easy Application</h3>
+                        <p>Streamlined application process with resume parsing and one-click applications.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Career Growth</h3>
+                        <p>Access to resources and tools to help advance your career and develop new skills.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <h2>Our Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>10,000+</h3>
+                        <p>Jobs Posted</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5,000+</h3>
+                        <p>Companies</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50,000+</h3>
+                        <p>Successful Placements</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>95%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                </div>
+            </section>
+
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobFinder</h3>
+                    <p>Connecting talented professionals with amazing opportunities.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'jobs' %}">Jobs</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: yasfar2004@gmail.com</p>
+                    <p>Phone: 01553905738</p>
+                    <p>Address: Egypt</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 JobFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

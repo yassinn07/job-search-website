@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - JobFinder</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><a href="{% url 'index' %}">JobFinder</a></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="{% url 'index' %}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'jobs' %}" class="nav-link">Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'user-dashboard' %}" class="nav-link active">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>User Dashboard</h1>
+                <p>Welcome back, <span id="userName">User Name</span></p>
+            </div>
+
+            <div class="dashboard-stats" id="dashboardStats">
+                <!-- Dashboard stats will be populated dynamically -->
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="applied">Applied Jobs</button>
+                    <button class="tab-btn" data-tab="saved">Saved Jobs</button>
+                    <button class="tab-btn" data-tab="profile">Profile</button>
+                </div>
+
+                <div class="tab-content active" id="applied-tab">
+                    <h2>Your Applications</h2>
+                    <div id="userApplications">
+                        <!-- User applications will be populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="saved-tab">
+                    <h2>Saved Jobs</h2>
+                    <div class="saved-jobs-list" id="savedJobsList">
+                        <!-- Saved jobs will be populated dynamically -->
+                    </div>
+                    <div class="tab-actions">
+                        <a href="{% url 'saved-jobs' %}" class="btn btn-primary">View All Saved Jobs</a>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="profile-tab">
+                    <h2>Profile Information</h2>
+                    <form id="profileForm" class="profile-form">
+                        {% csrf_token %}
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileFirstName">First Name</label>
+                                <input type="text" id="profileFirstName" name="profileFirstName" value="">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileLastName">Last Name</label>
+                                <input type="text" id="profileLastName" name="profileLastName" value="">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileEmail">Email</label>
+                                <input type="email" id="profileEmail" name="profileEmail" value="">
+                            </div>
+                            <div class="form-group">
+                                <label for="profilePhone">Phone Number</label>
+                                <input type="tel" id="profilePhone" name="profilePhone" value="">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileLocation">Location</label>
+                            <input type="text" id="profileLocation" name="profileLocation" value="">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileBio">Bio</label>
+                            <textarea id="profileBio" name="profileBio" rows="4" placeholder="Tell us about yourself, your skills, and experience..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileResume">Current Resume</label>
+                            <div id="currentResumeDisplay" style="display: none;">
+                                <p><strong>Current Resume:</strong> <span id="currentResumeName">No resume uploaded</span></p>
+                                <button type="button" id="viewResumeBtn" class="btn btn-secondary" style="margin-right: 10px;">View Resume</button>
+                                <button type="button" id="downloadResumeBtn" class="btn btn-secondary">Download Resume</button>
+                            </div>
+                            <input type="file" id="profileResume" name="profileResume" accept=".pdf,.doc,.docx">
+                            <small>Upload a new resume to replace the current one</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobFinder</h3>
+                    <p>Connecting talented professionals with amazing opportunities.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'jobs' %}">Jobs</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: yasfar2004@gmail.com</p>
+                    <p>Phone: 01553905738</p>
+                    <p>Address: Egypt</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 JobFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/app.js' %}?v=3"></script>
+</body>
+</html>

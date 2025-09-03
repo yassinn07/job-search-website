@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard - JobFinder</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+    <style>
+        /* Inline overrides to ensure the Add/Edit Job modal updates immediately */
+        #jobModal .modal-content { max-width: 960px; width: 96%; border-radius: 16px; box-shadow: 0 24px 64px rgba(0,0,0,0.18); }
+        #jobModal .modal-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid #eef2f7; background: linear-gradient(135deg,#fff,#f7f9fc); }
+        #jobModal .modal-header h2 { margin: 0; font-size: 1.6rem; color: #1a202c; }
+        #jobModal .job-form { padding: 1.25rem 1.5rem 1rem 1.5rem; }
+        #jobModal .job-form .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+        #jobModal .job-form textarea { min-height: 140px; }
+    </style>
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><a href="{% url 'index' %}">JobFinder</a></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="{% url 'index' %}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'jobs' %}" class="nav-link">Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'company-dashboard' %}" class="nav-link active">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Company Dashboard</h1>
+                <p>Welcome back, <span id="companyName">Company Name</span></p>
+                <button type="button" id="addJobBtn" class="btn btn-primary">+ Add New Job</button>
+            </div>
+
+            <div class="dashboard-stats" id="dashboardStats">
+                <!-- Dashboard stats will be populated dynamically -->
+            </div>
+
+            <div class="dashboard-content">
+                <div class="jobs-management">
+                    <h2>Manage Your Jobs</h2>
+                    <div id="companyJobs">
+                        <!-- Company jobs will be populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Job Modal -->
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Job</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="jobForm" class="job-form">
+                {% csrf_token %}
+                <input type="hidden" id="jobId" name="jobId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title *</label>
+                        <input type="text" id="jobTitle" name="jobTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobMinSalary">Minimum Salary *</label>
+                        <input type="number" id="jobMinSalary" name="jobMinSalary" placeholder="e.g., 50000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobMaxSalary">Maximum Salary *</label>
+                        <input type="number" id="jobMaxSalary" name="jobMaxSalary" placeholder="e.g., 70000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobExperience">Experience Required *</label>
+                        <select id="jobExperience" name="jobExperience" required>
+                            <option value="">Select Experience Level</option>
+                            <option value="entry">Entry Level</option>
+                            <option value="mid">Mid Level</option>
+                            <option value="senior">Senior Level</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobStatus">Status *</label>
+                        <select id="jobStatus" name="jobStatus" required>
+                            <option value="open">Open</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobLocation">Location</label>
+                    <input type="text" id="jobLocation" name="jobLocation" placeholder="e.g., New York, NY or Remote">
+                </div>
+
+                <div class="form-group">
+                    <label for="jobDescription">Job Description *</label>
+                    <textarea id="jobDescription" name="jobDescription" rows="6" required placeholder="Describe the role, responsibilities, and what you're looking for..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobRequirements">Requirements</label>
+                    <textarea id="jobRequirements" name="jobRequirements" rows="4" placeholder="List the key requirements and qualifications..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobResponsibilities">Responsibilities</label>
+                    <textarea id="jobResponsibilities" name="jobResponsibilities" rows="4" placeholder="List the key responsibilities..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobBenefits">Benefits</label>
+                    <textarea id="jobBenefits" name="jobBenefits" rows="4" placeholder="List the benefits and perks..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobEmploymentType">Employment Type</label>
+                        <select id="jobEmploymentType" name="jobEmploymentType">
+                            <option value="full_time">Full Time</option>
+                            <option value="part_time">Part Time</option>
+                            <option value="contract">Contract</option>
+                            <option value="internship">Internship</option>
+                        </select>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="jobIsRemote" name="jobIsRemote">
+                            <span class="checkmark"></span>
+                            Remote Work Available
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelJobBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveJobBtn">Save Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Applications Modal -->
+    <div id="applicationsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Applications for <span id="applicationsJobTitle">Job Title</span></h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="applications-list" id="applicationsList">
+                <!-- Applications will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobFinder</h3>
+                    <p>Connecting talented professionals with amazing opportunities.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'jobs' %}">Jobs</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: yasfar2004@gmail.com</p>
+                    <p>Phone: 01553905738</p>
+                    <p>Address: Egypt</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 JobFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/app.js' %}?v=3"></script>
+</body>
+</html>
