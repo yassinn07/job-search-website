@@ -2,9 +2,6 @@
 
 A modern, full-stack job search platform built with Django and vanilla JavaScript. Features a responsive design, user authentication, job management, and real-time search capabilities.
 
-## ✨ Live Demo
-
-**🌐 Try the website live:** [Job Search Website Demo](https://your-deployment-url.com)
 
 ## 🎯 Features
 
